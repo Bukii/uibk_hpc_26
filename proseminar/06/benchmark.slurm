@@ -17,6 +17,7 @@
 #SBATCH --output=nbody_bench_%j.log
 #SBATCH --ntasks=96
 #SBATCH --exclusive
+#SBATCH --time=01:00:00
 
 set -euo pipefail
 
