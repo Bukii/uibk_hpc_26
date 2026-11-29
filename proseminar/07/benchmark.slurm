@@ -14,6 +14,7 @@
 #SBATCH --output=nbody_rma_%j.log
 #SBATCH --ntasks=96
 #SBATCH --exclusive
+#SBATCH --time=01:00:00
 
 set -euo pipefail
 
@@ -21,7 +22,7 @@ PARTICLES="${PARTICLES:-1000 2500 5000 10000}"
 THETAS="${THETAS:-0 0.5 1.0}"
 TIMESTEPS="${TIMESTEPS:-100}"
 RANKS="${RANKS:-1 2 4 6 12 24 48 96}"
-REPS="${REPS:-3}"                        # The fastest of REPS runs is reported.
+REPS="${REPS:-1}"                        # The fastest of REPS runs is reported.
 RESULTS="nbody_rma_${SLURM_JOB_ID:-manual}.csv"
 
 # Compile on the compute node so -march=native matches the hardware.
